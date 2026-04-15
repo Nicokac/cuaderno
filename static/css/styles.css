@@ -1,0 +1,54 @@
+/* Basic styles for landing page */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+#hero {
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#hero h1 {
+    margin: 0;
+}
+
+#carrusel {
+    padding: 20px;
+    text-align: center;
+}
+
+.carousel img {
+    width: 100%;
+    max-width: 300px;
+    margin: 10px;
+}
+
+#historia, #como-conseguirlo, #links-pago, #formulario {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer a {
+    color: white;
+    margin: 0 10px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #hero {
+        padding: 30px 10px;
+    }
+}

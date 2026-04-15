@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuaderno de Canciones y Emociones</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header id="hero">
+        <h1>Cuaderno de Canciones y Emociones</h1>
+        <p>Registra tus canciones favoritas y las emociones que te despiertan.</p>
+    </header>
+
+    <section id="carrusel">
+        <div class="carousel">
+            <img src="{% static 'images/cuaderno-1.jpg' %}" alt="Portada">
+            <img src="{% static 'images/cuaderno-2.jpg' %}" alt="Introducción">
+            <img src="{% static 'images/cuaderno-3.jpg' %}" alt="Hojas">
+            <img src="{% static 'images/cuaderno-4.jpg' %}" alt="Mensaje final">
+        </div>
+    </section>
+
+    <section id="historia">
+        <h2>La Historia Detrás del Cuaderno</h2>
+        <p>Aquí va la historia personal del autor...</p>
+    </section>
+
+    <section id="como-conseguirlo">
+        <h2>Cómo Conseguirlo</h2>
+        <ol>
+            <li>Ve la landing</li>
+            <li>Completa el formulario</li>
+            <li>Transfiere el monto que desees</li>
+            <li>Avisa por WhatsApp</li>
+            <li>Coordina el envío</li>
+        </ol>
+    </section>
+
+    <section id="links-pago">
+        <h2>Links de Pago</h2>
+        <a href="https://cafecito.app/niicok">Cafecito</a>
+        <a href="#">Mercado Pago Alias</a>
+    </section>
+
+    <section id="formulario">
+        <h2>Contacto</h2>
+        {% if success %}
+            <p>¡Gracias por tu interés! Te contactaremos pronto.</p>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <footer>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <p>Marca del autor</p>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
