@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import fitz; print\\('PyMuPDF OK'\\)\")",
+      "Bash(python -c \"import pdf2image; print\\('pdf2image OK'\\)\")",
+      "Bash(pip install *)"
+    ]
+  }
+}

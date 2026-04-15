@@ -1,54 +1,345 @@
-/* Basic styles for landing page */
-
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+    color: #222;
+    background: #fafaf8;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+}
+
+/* ===== HERO ===== */
 #hero {
-    background-color: #f4f4f4;
+    background-color: #f0ede6;
     text-align: center;
-    padding: 50px 20px;
+    padding: 70px 20px 60px;
+    border-bottom: 1px solid #ddd;
 }
 
 #hero h1 {
+    font-size: 2.2rem;
+    font-weight: normal;
+    letter-spacing: 0.05em;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+}
+
+#hero p {
+    font-size: 1.1rem;
+    color: #555;
     margin: 0;
-}
-
-#carrusel {
-    padding: 20px;
-    text-align: center;
-}
-
-.carousel img {
-    width: 100%;
-    max-width: 300px;
-    margin: 10px;
-}
-
-#historia, #como-conseguirlo, #links-pago, #formulario {
-    padding: 20px;
-    max-width: 800px;
+    max-width: 520px;
     margin: 0 auto;
 }
 
-footer {
-    background-color: #333;
-    color: white;
+/* ===== CARRUSEL ===== */
+#carrusel {
+    padding: 48px 20px 32px;
+    background: #fff;
+}
+
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    flex: 1;
+    border: 1px solid #e0ddd5;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+.carousel-slide {
+    min-width: 100%;
     text-align: center;
-    padding: 20px;
 }
 
-footer a {
-    color: white;
-    margin: 0 10px;
+.carousel-slide img {
+    width: 100%;
+    display: block;
 }
 
-/* Responsive */
+.slide-caption {
+    margin: 0;
+    padding: 10px;
+    font-size: 0.85rem;
+    color: #777;
+    background: #f9f7f3;
+    border-top: 1px solid #e8e5dd;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.carousel-btn {
+    background: none;
+    border: 1px solid #bbb;
+    color: #444;
+    font-size: 1.8rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+}
+
+.carousel-btn:hover {
+    background: #f0ede6;
+    border-color: #888;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dot.active {
+    background: #555;
+}
+
+/* ===== SECCIONES GENERALES ===== */
+#historia,
+#como-conseguirlo,
+#links-pago,
+#formulario {
+    padding: 56px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+#historia,
+#como-conseguirlo,
+#links-pago {
+    border-bottom: 1px solid #e8e5dd;
+}
+
+h2 {
+    font-size: 1.4rem;
+    font-weight: normal;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    color: #333;
+}
+
+p, li {
+    font-size: 1rem;
+    color: #444;
+}
+
+/* ===== COMO CONSEGUIRLO ===== */
+#como-conseguirlo ol {
+    padding-left: 20px;
+}
+
+#como-conseguirlo li {
+    margin-bottom: 10px;
+}
+
+#como-conseguirlo a {
+    text-decoration: underline;
+    color: #333;
+}
+
+/* ===== LINKS DE PAGO ===== */
+.pago-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-pago {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 1px solid #333;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    color: #333;
+    background: #fff;
+    transition: background 0.2s, color 0.2s;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-pago:hover {
+    background: #333;
+    color: #fff;
+}
+
+.btn-pago small {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 2px;
+}
+
+/* ===== FORMULARIO ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #fff;
+    color: #222;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #888;
+}
+
+.field-error {
+    display: block;
+    color: #c00;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.btn-submit {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #000;
+}
+
+.success-msg {
+    background: #f0f5ec;
+    border: 1px solid #c3d9b0;
+    padding: 20px 24px;
+    color: #3a5a2a;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 36px 20px;
+}
+
+.footer-brand {
+    font-size: 1.1rem;
+    color: #fff;
+    margin: 0 0 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.footer-links {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-copy {
+    font-size: 0.8rem;
+    color: #888;
+    margin: 0;
+}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
+    #hero h1 {
+        font-size: 1.5rem;
+    }
+
     #hero {
-        padding: 30px 10px;
+        padding: 48px 16px 40px;
+    }
+
+    .carousel-wrapper {
+        gap: 6px;
+    }
+
+    .carousel-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1.4rem;
+    }
+
+    #historia,
+    #como-conseguirlo,
+    #links-pago,
+    #formulario {
+        padding: 40px 16px;
+    }
+
+    .pago-btns {
+        flex-direction: column;
+    }
+
+    .btn-pago {
+        width: 100%;
     }
 }

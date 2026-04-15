@@ -3,63 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cuaderno de Canciones y Emociones</title>
+    <title>Mi Cuaderno de Letras Favoritas — Nicolás Kachuk</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
+
     <header id="hero">
-        <h1>Cuaderno de Canciones y Emociones</h1>
-        <p>Registra tus canciones favoritas y las emociones que te despiertan.</p>
+        <h1>Mi Cuaderno de Letras Favoritas</h1>
+        <p>Un espacio para guardar las canciones que te atraviesan y lo que te hacen sentir.</p>
     </header>
 
+    {% if paginas %}
     <section id="carrusel">
-        <div class="carousel">
-            <img src="{% static 'images/cuaderno-1.jpg' %}" alt="Portada">
-            <img src="{% static 'images/cuaderno-2.jpg' %}" alt="Introducción">
-            <img src="{% static 'images/cuaderno-3.jpg' %}" alt="Hojas">
-            <img src="{% static 'images/cuaderno-4.jpg' %}" alt="Mensaje final">
+        <div class="carousel-wrapper">
+            <button class="carousel-btn prev" aria-label="Anterior">&#8249;</button>
+            <div class="carousel-track-container">
+                <div class="carousel-track">
+                    {% for pagina in paginas %}
+                    <div class="carousel-slide">
+                        <img src="{{ pagina.imagen.url }}" alt="{{ pagina.caption|default:'Página del cuaderno' }}">
+                        {% if pagina.caption %}<p class="slide-caption">{{ pagina.caption }}</p>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <button class="carousel-btn next" aria-label="Siguiente">&#8250;</button>
+        </div>
+        <div class="carousel-dots">
+            {% for pagina in paginas %}
+            <span class="dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}"></span>
+            {% endfor %}
         </div>
     </section>
+    {% endif %}
 
     <section id="historia">
-        <h2>La Historia Detrás del Cuaderno</h2>
-        <p>Aquí va la historia personal del autor...</p>
+        <h2>La historia detrás del cuaderno</h2>
+        <p>
+            La música muchas veces dice eso que no sabemos cómo poner en palabras.
+            Este cuaderno nace como un espacio para guardar esas letras que nos atraviesan,
+            nos acompañan y nos ayudan a mirar hacia adentro.
+        </p>
+        <p>
+            Porque a veces una canción no es solo una canción: es un recuerdo, una herida,
+            un abrazo, una parte de nosotros.
+        </p>
+        <p>
+            Escribir lo que una letra nos hace sentir también es una forma de encontrarnos.
+            De escucharnos. De darles lugar a emociones que quizá no siempre sabemos expresar.
+        </p>
     </section>
 
     <section id="como-conseguirlo">
-        <h2>Cómo Conseguirlo</h2>
+        <h2>¿Cómo conseguirlo?</h2>
+        <p>El precio es <strong>a voluntad</strong>. Vos decidís cuánto vale para vos.</p>
         <ol>
-            <li>Ve la landing</li>
-            <li>Completa el formulario</li>
-            <li>Transfiere el monto que desees</li>
-            <li>Avisa por WhatsApp</li>
-            <li>Coordina el envío</li>
+            <li>Completá el formulario con tu nombre y WhatsApp (opcional).</li>
+            <li>Transferí el monto que quieras por <a href="https://cafecito.app/niicok" target="_blank" rel="noopener">Cafecito</a> o Mercado Pago.</li>
+            <li>Avisame por WhatsApp que ya transferiste.</li>
+            <li>Coordinamos el envío.</li>
         </ol>
     </section>
 
     <section id="links-pago">
-        <h2>Links de Pago</h2>
-        <a href="https://cafecito.app/niicok">Cafecito</a>
-        <a href="#">Mercado Pago Alias</a>
+        <h2>Medios de pago</h2>
+        <div class="pago-btns">
+            <a href="https://cafecito.app/niicok" target="_blank" rel="noopener" class="btn-pago">Cafecito</a>
+            <span class="btn-pago mercadopago">Mercado Pago<br><small>niicok.mp</small></span>
+        </div>
     </section>
 
     <section id="formulario">
-        <h2>Contacto</h2>
+        <h2>Me interesa</h2>
         {% if success %}
-            <p>¡Gracias por tu interés! Te contactaremos pronto.</p>
+            <div class="success-msg">
+                <p>¡Gracias por tu interés! Me voy a poner en contacto con vos pronto.</p>
+            </div>
+        {% else %}
+            <p>Dejame tus datos y te contacto para coordinar.</p>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.nombre.id_for_label }}">Nombre *</label>
+                    {{ form.nombre }}
+                    {% if form.nombre.errors %}
+                        <span class="field-error">{{ form.nombre.errors|join:", " }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.whatsapp.id_for_label }}">WhatsApp (opcional)</label>
+                    {{ form.whatsapp }}
+                </div>
+                <button type="submit" class="btn-submit">Enviar</button>
+            </form>
         {% endif %}
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Enviar</button>
-        </form>
     </section>
 
     <footer>
-        <a href="#">Instagram</a>
-        <a href="#">LinkedIn</a>
-        <p>Marca del autor</p>
+        <p class="footer-brand">Nicolás Kachuk</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/nicol%C3%A1s-kachuk-b7a150115" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="footer-copy">© 2026 Nicolás Kachuk. Todos los derechos reservados.</p>
     </footer>
 
     <script src="{% static 'js/main.js' %}"></script>
